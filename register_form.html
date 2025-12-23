@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Register your interest</title>
+    <link rel="stylesheet" href="css/register_form.css">
+</head>
+
+
+<body>
+    <a href=".">Back to index</a>
+    <h1>Register your interest</h1>
+    <form action="register.php" method="POST" onsubmit="return validateForm()">
+        <p>Firstname</p>
+        <input type="text" name="firstname" id="firstname"><br>
+        <p>Surname</p>
+        <input type="text" name="surname" id="surname"><br>
+        <p>Email</p>
+        <input type="email" name="email" id="email"><br>
+        <p>Do you accept the terms and conditions?</p>
+        <input type="checkbox" name="terms" value="yes" id="agreement"><br><br>
+        <input type = "Submit" value="Register"><br><br>
+
+    </form>
+    <script>
+        function validateForm() {
+            const firstname = document.getElementById("firstname").value.trim();
+            const surname = document.getElementById("surname").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const agreement = document.getElementById("agreement").checked;
+
+            if (firstname === "" || surname === "" || email === "") {
+                alert("Please fill in all fields.");
+                return false;
+            }
+
+            if (!agreement) {
+                alert("You must accept the terms and conditions.");
+                return false;
+            }
+
+            return true;
+        }
+    </script>
+    
+</body>
+</html>
